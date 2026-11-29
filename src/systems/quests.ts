@@ -1,3 +1,5 @@
+import { catDef, treatReaction } from '../data/cats';
+import { itemsOfCategory } from '../data/items';
 import raw from '../data/quests.json';
 import { t, type TextKey } from '../i18n/i18n';
 import { bus, EV, type GameEvent, type GameEventType } from './events';
@@ -72,6 +74,23 @@ export function atStep(ref: string): boolean {
   const def = QUESTS.find((q) => q.id === id);
   const p = gameState().quest(id);
   return !!def && !!p && !p.done && def.steps[p.step]?.id === stepId;
+}
+
+/**
+ * Would feeding this cat one of the treats in the bag move an active quest on?
+ * Then the game offers feeding even to a friend or a cat petted this visit
+ * (normally they only get petted), or a step like "give Rasta catnip" could
+ * never be done once Rasta is a friend.
+ */
+export function feedingWanted(catId: string): boolean {
+  const state = gameState();
+  const cat = catDef(catId);
+  const treats = itemsOfCategory('treat').filter((item) => state.itemCount(item.id) > 0);
+  return quests.active().some(({ step }) =>
+    treats.some((item) =>
+      matches(step, { type: 'cat-fed', cat: catId, item: item.id, reaction: treatReaction(cat, item.id) }),
+    ),
+  );
 }
 
 export const questTitle = (q: QuestDef) => t(`quest.${q.id}.title` as TextKey);
