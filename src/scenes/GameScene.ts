@@ -12,7 +12,7 @@ import { t, type TextKey } from '../i18n/i18n';
 import { daylight, type DayPhase } from '../systems/clock';
 import { bus, emitGame, EV, type GameEvent, type InteractPrompt, type PetResult } from '../systems/events';
 import { gameState, LEVEL } from '../systems/gameState';
-import { quests } from '../systems/quests';
+import { feedingWanted, quests } from '../systems/quests';
 import { isTouchDevice } from '../systems/viewport';
 import { activeEvents, eventActive, isSnowSeason, weatherName } from '../systems/season';
 import type { Weather } from '../systems/weather';
@@ -785,6 +785,8 @@ export class GameScene extends Phaser.Scene {
     const cat = target.cat;
     if (cat.def.bande && cat.frozen) return 'buffering';
     if (cat.def.bande) return !this.yarn.has(cat) && gameState().itemCount('yarn') > 0 ? 'distract' : 'bande';
+    // A quest wants this cat fed (e.g. catnip for Rasta): offer it even to friends.
+    if (!this.bowl && feedingWanted(cat.def.id)) return 'feed';
     if (cat.pettedThisVisit) {
       if (!cat.def.companion || gameState().cat(cat.def.id).level < LEVEL.BEST_FRIEND) return 'content';
       return cat.companionOf ? 'stay' : 'follow';
