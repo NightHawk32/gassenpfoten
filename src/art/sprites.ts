@@ -29,6 +29,16 @@ export type Coat =
   | 'smoke'
   | 'cream-tabby'
   | 'blue-tabby'
+  | 'white'
+  | 'snow-longhair'
+  | 'blue-longhair'
+  | 'black-longhair'
+  | 'chocolate'
+  | 'tortie'
+  | 'cow'
+  | 'fawn-socks'
+  | 'grey-tuxedo'
+  | 'sand-tabby'
   | 'orange';
 
 /** Orange is reserved for the Rote Bande (concept §4.7). */
@@ -99,6 +109,48 @@ export const COATS: Record<Coat, { look: CatLook; palette: Palette }> = {
   'blue-tabby': {
     look: { pattern: 'tabby' },
     palette: catPalette({ fur: '#7a8aa0', shadow: '#5e6c80', light: '#96a4b8', pattern: '#4a566a', eyes: '#f0a030', white: '#e4e8ee' }),
+  },
+  // ---- Cat Lendar (Tierheim) cats
+  white: {
+    look: { pattern: 'plain' },
+    palette: catPalette({ fur: '#f4f2ee', shadow: '#d6d0c8', light: '#ffffff', pattern: '#f4f2ee', eyes: '#6ab0e8' }),
+  },
+  // Christkind: a white cloud with blue eyes.
+  'snow-longhair': {
+    look: { pattern: 'plain', longhair: true },
+    palette: catPalette({ fur: '#f6f4f0', shadow: '#d8d4ce', light: '#ffffff', pattern: '#ece8e2', eyes: '#5aa0f0', white: '#ffffff' }),
+  },
+  'blue-longhair': {
+    look: { pattern: 'plain', longhair: true },
+    palette: catPalette({ fur: '#8a94a8', shadow: '#6e7890', light: '#a4aec0', pattern: '#8a94a8', eyes: '#e8a830', white: '#dfe3ea' }),
+  },
+  'black-longhair': {
+    look: { pattern: 'plain', longhair: true },
+    palette: catPalette({ fur: '#24222c', shadow: '#15131a', light: '#3a3842', pattern: '#24222c', eyes: '#e89a30', outline: '#0a080c' }),
+  },
+  chocolate: {
+    look: { pattern: 'plain' },
+    palette: catPalette({ fur: '#6a4634', shadow: '#4e3224', light: '#86604a', pattern: '#6a4634', eyes: '#d8c050' }),
+  },
+  tortie: {
+    look: { pattern: 'calico' },
+    palette: catPalette({ fur: '#3a2c2a', shadow: '#281c1a', light: '#4e3e3a', pattern: '#a86a3a', pattern2: '#d4a06a', eyes: '#e0b040' }),
+  },
+  cow: {
+    look: { pattern: 'spots' },
+    palette: catPalette({ fur: '#f4f0ea', shadow: '#d4ccc0', light: '#ffffff', pattern: '#1e1c22', eyes: '#8ac05a' }),
+  },
+  'fawn-socks': {
+    look: { pattern: 'socks' },
+    palette: catPalette({ fur: '#c8a888', shadow: '#a88a6a', light: '#dcc0a2', pattern: '#c8a888', eyes: '#6ab0d8' }),
+  },
+  'grey-tuxedo': {
+    look: { pattern: 'tuxedo' },
+    palette: catPalette({ fur: '#6a6874', shadow: '#504e5a', light: '#827f8c', pattern: '#6a6874', eyes: '#9ad06a' }),
+  },
+  'sand-tabby': {
+    look: { pattern: 'tabby' },
+    palette: catPalette({ fur: '#cdb48e', shadow: '#ad9470', light: '#dfc8a4', pattern: '#8a7050', eyes: '#78c060', white: '#f2e6d2' }),
   },
   orange: {
     look: { pattern: 'tabby', mean: true },

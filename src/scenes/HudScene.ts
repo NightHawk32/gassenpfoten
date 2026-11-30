@@ -561,16 +561,18 @@ export class HudScene extends Phaser.Scene {
 
     // Cats
     const iconSize = 16 * px * 2;
-    for (const cat of CATS) {
+    // Cat Lendar cats only show up once you have met them (24 "???" would bury the street cats).
+    for (const cat of CATS.filter((c) => !c.door || state.cat(c.id).level > LEVEL.UNKNOWN)) {
       const p = state.cat(cat.id);
       const known = p.level > LEVEL.UNKNOWN;
+      const atHome = state.homeCat === cat.id;
       const icon = this.add.image(0, y, catTextureKey(cat.coat), 0).setOrigin(0).setScale(px);
       if (!known) icon.setTintFill(0x0d0a12);
       content.add(icon);
       const startY = y;
       const indent = iconSize + Math.round(10 * s);
       const hearts = '♥'.repeat(p.level) + '♡'.repeat(LEVEL.BEST_FRIEND - p.level);
-      const along = state.companion === cat.id ? `  ${t('journal.companion')}` : '';
+      const along = state.companion === cat.id ? `  ${t('journal.companion')}` : atHome ? `  ${t('journal.homeCat')}` : '';
       const status = cat.bande ? t('journal.bande') : `${hearts}  ${t(`level.${p.level}` as TextKey)}${along}`;
       text(`${known ? cat.name : '???'}   ${status}`, 14, cat.bande ? '#f0a060' : '#f2d8a7', indent);
       if (!known) {
@@ -579,7 +581,9 @@ export class HudScene extends Phaser.Scene {
         const list = (keys: string[], prefix: string) => keys.map((k) => t(`${prefix}.${k}` as TextKey)).join(', ');
         text(t(`cat.${cat.id}.quirk` as TextKey), 11, '#c9c3d6', indent);
         text(
-          t('journal.where', { place: t(`district.${cat.district}` as TextKey), spots: list(cat.spots, 'spot') }),
+          atHome
+            ? t('journal.where', { place: t('district.wohnung'), spots: t('spot.home') })
+            : t('journal.where', { place: t(`district.${cat.district}` as TextKey), spots: list(cat.spots, 'spot') }),
           11,
           '#c9c3d6',
           indent,

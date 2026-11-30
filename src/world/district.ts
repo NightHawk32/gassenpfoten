@@ -1,4 +1,5 @@
 import { TILE } from '../art/tiles';
+import { furnitureType, type FurnitureUse } from './furniture';
 import { WorldGrid, type Point } from './grid';
 
 /**
@@ -17,12 +18,32 @@ import { WorldGrid, type Point } from './grid';
  *   j jetty · K Stocherkahn (walkable) · b bridge deck · N bridge parapet
  *   Bota: G greenhouse glass · q greenhouse roof · , gravel path (walkable)
  *   X hedge · e flower/herb bed
+ *   Rooms: F wooden floor · f rug · Q shelter tiles · U wallpaper wall ·
+ *   I shelter wall · u room window · O door mat (walkable, put the exit here)
+ *
+ * An exit may also sit on a door (D) in a house front: walking into the door
+ * enters the house (an interior district). Cats never use doors.
  */
 export interface Exit extends Point {
   /** Where this exit leads. Omitted = a dead end where cats come and go. */
   to?: { district: string; entry: string };
   /** Free-text remark for whoever edits the map; ignored by the game. */
   note?: string;
+}
+
+/** A piece of furniture in a room (types in src/world/furniture.ts). */
+export interface FurniturePlacement extends Point {
+  type: string;
+}
+
+export interface PlacedFurniture extends FurniturePlacement {
+  w: number;
+  h: number;
+  use?: FurnitureUse;
+  /** Pixel position where a cat sits or naps on it, if cats like it. */
+  perch?: Point;
+  /** Walkable tile next to it from where a cat hops up. */
+  from?: Point;
 }
 
 export interface DistrictDef {
@@ -39,6 +60,14 @@ export interface DistrictDef {
   entries: Record<string, Point>;
   /** Optional: district stays locked until this story flag is set. */
   requiresFlag?: string;
+  /** Optional: only open while this calendar event is on (src/data/events.json), e.g. the Tierheim. */
+  requiresEvent?: string;
+  /** A room: no weather, no snow, softer night. */
+  interior?: boolean;
+  /** The player's own flat: the bed is here and an adopted cat lives here. */
+  home?: boolean;
+  /** Furniture standing in a room; it blocks its tiles. */
+  furniture?: FurniturePlacement[];
 }
 
 export interface District {
@@ -52,9 +81,12 @@ export interface District {
   lamps: Point[];
   trees: Point[];
   benches: Point[];
+  furniture: PlacedFurniture[];
+  /** Exits through house doors (cats don't use these). */
+  doors: Exit[];
 }
 
-const WALKABLE = new Set(['.', 'g', 'A', 's', 'V', 'm', 'j', 'K', 'b', ',']);
+const WALKABLE = new Set(['.', 'g', 'A', 's', 'V', 'm', 'j', 'K', 'b', ',', 'F', 'f', 'Q', 'O']);
 
 const BASE_TILE: Record<string, number> = {
   '#': TILE.VOID,
@@ -89,6 +121,13 @@ const BASE_TILE: Record<string, number> = {
   ',': TILE.GRAVEL,
   X: TILE.HEDGE,
   e: TILE.BED,
+  F: TILE.FLOOR,
+  f: TILE.RUG,
+  Q: TILE.SHELTER_FLOOR,
+  U: TILE.WALLPAPER,
+  I: TILE.SHELTER_WALL,
+  u: TILE.ROOM_WINDOW,
+  O: TILE.DOORMAT,
 };
 
 const PLASTER_WALLS = [TILE.PLASTER_A, TILE.PLASTER_B, TILE.PLASTER_C];
@@ -138,6 +177,8 @@ export function buildDistrict(def: DistrictDef): District {
       const below = map[y + 1]?.[x];
       if (ch === 'R' && below !== 'R') id = TILE.ROOF_EDGE;
       if ((ch === 'c' || ch === 'P') && below !== ch) id = TILE.ROOF_SLATE_EDGE;
+      if (ch === 'U' && below && WALKABLE.has(below)) id = TILE.WALLPAPER_BASE;
+      if (ch === 'I' && below && WALKABLE.has(below)) id = TILE.SHELTER_WALL_BASE;
       if (ch === 'Z') id = PLASTER_WALLS[plasterColour(map[y], x)];
       if (ch === 'z') id = PLASTER_WINDOWS[plasterColour(map[y], x)];
       if (ch === 'K' && map[y][x - 1] !== 'K') id = TILE.BOAT_L;
@@ -154,6 +195,9 @@ export function buildDistrict(def: DistrictDef): District {
   }
 
   const grid = new WorldGrid(width, height, solid);
+  // A door with an exit can be walked into.
+  const doors = def.exits.filter((e) => e.to && map[e.y]?.[e.x] === 'D');
+  for (const d of doors) grid.setSolid(d.x, d.y, false);
   const check = (what: string, p: Point) => {
     if (grid.isSolid(p.x, p.y)) throw new Error(`District "${def.id}": ${what} at ${p.x},${p.y} is not walkable`);
   };
@@ -161,5 +205,49 @@ export function buildDistrict(def: DistrictDef): District {
   def.exits.forEach((p) => check('exit', p));
   for (const [name, p] of Object.entries(def.entries)) check(`entry "${name}"`, p);
 
-  return { def, width, height, tiles, grid, windows, lamps, trees, benches };
+  const furniture = placeFurniture(def, grid);
+  return { def, width, height, tiles, grid, windows, lamps, trees, benches, furniture, doors };
+}
+
+/** Blocks the furniture's tiles and works out where cats hop up onto it. */
+function placeFurniture(def: DistrictDef, grid: WorldGrid): PlacedFurniture[] {
+  const reserved = new Map<string, string>();
+  for (const [name, points] of Object.entries(def.spots)) points.forEach((p) => reserved.set(`${p.x},${p.y}`, `spot "${name}"`));
+  for (const [name, p] of Object.entries(def.entries)) reserved.set(`${p.x},${p.y}`, `entry "${name}"`);
+  def.exits.forEach((p) => reserved.set(`${p.x},${p.y}`, 'an exit'));
+
+  const placed = (def.furniture ?? []).map((f) => {
+    const type = furnitureType(f.type);
+    for (let y = f.y; y < f.y + type.h; y++) {
+      for (let x = f.x; x < f.x + type.w; x++) {
+        const what = `District "${def.id}": ${f.type} at ${x},${y}`;
+        if (grid.isSolid(x, y)) throw new Error(`${what} is not on walkable ground`);
+        const clash = reserved.get(`${x},${y}`);
+        if (clash) throw new Error(`${what} blocks ${clash}`);
+        reserved.set(`${x},${y}`, f.type);
+      }
+    }
+    return { ...f, w: type.w, h: type.h, use: type.use, perchAt: type.perch };
+  });
+  for (const f of placed) for (let y = f.y; y < f.y + f.h; y++) for (let x = f.x; x < f.x + f.w; x++) grid.setSolid(x, y, true);
+
+  return placed.map(({ perchAt, ...f }) => {
+    if (!perchAt) return f;
+    const perch = { x: f.x * 16 + perchAt.x, y: f.y * 16 + perchAt.y };
+    // The walkable neighbour tile closest to the perch.
+    let from: Point | undefined;
+    let best = Infinity;
+    for (let y = f.y - 1; y <= f.y + f.h; y++) {
+      for (let x = f.x - 1; x <= f.x + f.w; x++) {
+        if (grid.isSolid(x, y)) continue;
+        const d = Math.hypot(x * 16 + 8 - perch.x, y * 16 + 8 - perch.y);
+        if (d < best) {
+          best = d;
+          from = { x, y };
+        }
+      }
+    }
+    if (!from) throw new Error(`District "${def.id}": cats can't reach the ${f.type} at ${f.x},${f.y}`);
+    return { ...f, perch, from };
+  });
 }

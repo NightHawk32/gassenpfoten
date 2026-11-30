@@ -1,0 +1,51 @@
+{
+  "id": "tierheim",
+  "description": "The Tierheim (cat shelter), door top right on the Marktplatz. Only open in December for the Cat Lendar: every day one cat waits here; from Christmas Eve all 24 are here and one of them may come home with you. The 24 'shelter' points are the cats' places, in door order.",
+  "interior": true,
+  "requiresEvent": "cat-lendar",
+  "map": [
+    "######################",
+    "#IIIIuIIIIIIIIIIuIIII#",
+    "#IIIIIIIIIIIIIIIIIIII#",
+    "#QQQQQQQQQQQQQQQQQQQQ#",
+    "#QQQQQQQQQQQQQQQQQQQQ#",
+    "#QQQQQQQQQQQQQQQQQQQQ#",
+    "#QQQQQQQQQQQQQQQQQQQQ#",
+    "#QQQQQQQQQQQQQQQQQQQQ#",
+    "#QQQQQQQQQQQQQQQQQQQQ#",
+    "#QQQQQQQQQQQQQQQQQQQQ#",
+    "#QQQQQQQQQQQQQQQQQQQQ#",
+    "#QQQQQQQQQQQQQQQQQQQQ#",
+    "#QQQQQQQQQOQQQQQQQQQQ#",
+    "######################"
+  ],
+  "spots": {
+    "shelter": [
+      { "x": 2, "y": 4 }, { "x": 5, "y": 4 }, { "x": 8, "y": 4 }, { "x": 13, "y": 4 }, { "x": 16, "y": 4 }, { "x": 19, "y": 4 },
+      { "x": 2, "y": 6 }, { "x": 5, "y": 6 }, { "x": 8, "y": 6 }, { "x": 13, "y": 6 }, { "x": 16, "y": 6 }, { "x": 19, "y": 6 },
+      { "x": 2, "y": 8 }, { "x": 5, "y": 8 }, { "x": 8, "y": 8 }, { "x": 13, "y": 8 }, { "x": 16, "y": 8 }, { "x": 19, "y": 8 },
+      { "x": 2, "y": 10 }, { "x": 5, "y": 10 }, { "x": 8, "y": 10 }, { "x": 13, "y": 10 }, { "x": 16, "y": 10 }, { "x": 19, "y": 10 }
+    ]
+  },
+  "furniture": [
+    { "type": "cat-tree", "x": 1, "y": 3 },
+    { "type": "cat-bed", "x": 4, "y": 3 },
+    { "type": "cat-bed", "x": 7, "y": 3 },
+    { "type": "advent-board", "x": 9, "y": 3 },
+    { "type": "cat-bed", "x": 13, "y": 3 },
+    { "type": "cat-bed", "x": 16, "y": 3 },
+    { "type": "xmas-tree-small", "x": 18, "y": 3 },
+    { "type": "cat-tree", "x": 20, "y": 3 },
+    { "type": "plant", "x": 1, "y": 11 },
+    { "type": "cat-tree", "x": 5, "y": 11 },
+    { "type": "counter", "x": 15, "y": 11 },
+    { "type": "plant-small", "x": 20, "y": 11 }
+  ],
+  "exits": [
+    { "x": 10, "y": 12, "to": { "district": "marktplatz", "entry": "from-tierheim" } }
+  ],
+  "entries": {
+    "start": { "x": 10, "y": 11 },
+    "from-marktplatz": { "x": 10, "y": 11 }
+  }
+}

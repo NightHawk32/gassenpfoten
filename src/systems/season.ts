@@ -5,7 +5,8 @@ import type { Weather } from './weather';
 /**
  * Seasons and calendar events (see docs/EXTENDING.md). They follow the real
  * date, not the in-game clock: the Christmas market and snow come in
- * December. Add `?month=12` to the URL to preview another month.
+ * December. Add `?month=12` to the URL to preview another month and
+ * `?day=24` to preview a day of the month (the Cat Lendar's doors).
  */
 
 export interface EventProp extends Point {
@@ -36,15 +37,59 @@ function monthOverride(): number | null {
 
 let forced: number | null | undefined;
 
+/** Day of the month (1–31) from the URL (?day=24), for previews and tests. */
+function dayOverride(): number | null {
+  if (typeof location === 'undefined') return null;
+  const d = Number(new URLSearchParams(location.search).get('day'));
+  return Number.isInteger(d) && d >= 1 && d <= 31 ? d : null;
+}
+
+let forcedDay: number | null | undefined;
+
 /** Current calendar month, 1–12. */
 export function currentMonth(now: Date = new Date()): number {
   if (forced === undefined) forced = monthOverride();
   return forced ?? now.getMonth() + 1;
 }
 
+/** Current day of the month, 1–31. */
+export function currentDayOfMonth(now: Date = new Date()): number {
+  if (forcedDay === undefined) forcedDay = dayOverride();
+  return forcedDay ?? now.getDate();
+}
+
 /** For tests: pretend it is this month (null = real date). */
 export function setMonth(month: number | null): void {
   forced = month;
+}
+
+/** For tests: pretend it is this day of the month (null = real date). */
+export function setDayOfMonth(day: number | null): void {
+  forcedDay = day;
+}
+
+/** The Cat Lendar (Advent calendar in the Tierheim) has 24 doors. */
+export const ADVENT_DOORS = 24;
+
+/**
+ * Today's door of the Cat Lendar: 1–24 in December up to Christmas Eve,
+ * 24 for the rest of December, null outside December. From the 24th on every
+ * door is open: all 24 cats are there and one of them may come home with you.
+ */
+export function adventDoor(): number | null {
+  if (currentMonth() !== 12) return null;
+  return Math.min(currentDayOfMonth(), ADVENT_DOORS);
+}
+
+/** Christmas Eve or later in December: a shelter cat can be adopted. */
+export function adoptionOpen(): boolean {
+  return currentMonth() === 12 && currentDayOfMonth() >= ADVENT_DOORS;
+}
+
+/** Is the shelter cat behind this door there today? */
+export function doorOpenToday(door: number): boolean {
+  const today = adventDoor();
+  return today !== null && (door === today || adoptionOpen());
 }
 
 /** Snow lies in December, and rain falls as snow. */

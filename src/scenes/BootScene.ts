@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { registerFestive } from '../art/festive';
+import { registerInterior } from '../art/interior';
 import { registerLogo } from '../art/logo';
 import { registerSprites } from '../art/sprites';
 import { registerTiles } from '../art/tiles';
@@ -21,6 +22,7 @@ export class BootScene extends Phaser.Scene {
     registerSprites(this);
     registerLogo(this);
     registerFestive(this);
+    registerInterior(this);
     this.scene.start('Title');
   }
 }

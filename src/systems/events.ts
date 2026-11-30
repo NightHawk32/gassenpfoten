@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import type { FurnitureUse } from '../world/furniture';
 
 /**
  * Event bus between the world (GameScene), the HUD, the petting overlay and
@@ -41,7 +42,19 @@ export const EV = {
 export interface InteractPrompt {
   targetId: string;
   name: string;
-  action: 'feed' | 'pet' | 'content' | 'talk' | 'bande' | 'distract' | 'buffering' | 'follow' | 'stay';
+  action:
+    | 'feed'
+    | 'pet'
+    | 'content'
+    | 'talk'
+    | 'bande'
+    | 'distract'
+    | 'buffering'
+    | 'follow'
+    | 'stay'
+    | 'adopt'
+    | 'play'
+    | FurnitureUse;
 }
 
 export type PetResult = 'happy' | 'left' | 'cancel';
@@ -75,7 +88,13 @@ export type GameEvent =
   /** The player is on the square while a demo marches through (once per demo). */
   | { type: 'demo-seen'; area: string }
   /** The demo has moved on; the cats come back. */
-  | { type: 'demo-ended'; area: string };
+  | { type: 'demo-ended'; area: string }
+  /** A Tierheim cat (Cat Lendar) came home with the player. */
+  | { type: 'cat-adopted'; cat: string }
+  /** Played with the cat at home (chasing the toy mouse). */
+  | { type: 'cat-played'; cat: string }
+  /** Slept in the bed at home; time jumped ahead. */
+  | { type: 'slept'; hours: number };
 
 export type GameEventType = GameEvent['type'];
 

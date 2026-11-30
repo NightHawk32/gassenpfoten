@@ -53,6 +53,14 @@ export interface CatDef {
   follows?: string;
   /** The one cat that follows the player around once it is a best friend (Bello, the Maine Coon). */
   companion?: boolean;
+  /**
+   * Cat Lendar (Tierheim, December): the door 1–24 this cat sits behind. It is
+   * there on that day of December, and from the 24th on with all the others.
+   * Its place is point `door - 1` of the district's `shelter` spot.
+   */
+  door?: number;
+  /** Lives indoors (Tierheim, your flat): never runs off, even when startled or annoyed. */
+  resident?: boolean;
 }
 
 export const CATS: CatDef[] = raw as CatDef[];
