@@ -179,7 +179,47 @@ Some things follow the real date, not the in-game clock
   cats and NPCs with `"event": "<id>"` show up. The first visit to the
   district shows `toast.event.<id>`.
 
-Preview any month by adding `?month=12` (1–12) to the URL.
+Preview any month by adding `?month=12` (1–12) to the URL, and a day of the
+month with `?day=24` (1–31).
+
+### The Cat Lendar 🗓️🐾 (Tierheim, December)
+
+The Tierheim (`src/world/districts/tierheim.json`, the door with the wreath top
+right on the Marktplatz) is a room that only opens while the `cat-lendar`
+event is on (`"requiresEvent": "cat-lendar"`). It is an Advent calendar of cats:
+
+- Cats with `"door": 1 … 24` live there (`"resident": true`, so they never run
+  off). On day *n* of December only the cat behind door *n* is there; from the
+  24th on all 24 are. Each sits at point `door - 1` of the `shelter` spot.
+- From the 24th, a shelter cat you have fed and petted (level "friend") offers
+  "Take … home". Only one cat can ever be adopted (`homeCat` in the save,
+  event `cat-adopted {cat}`). It leaves the shelter and lives in your flat.
+- The board (`advent-board` furniture) shows today's door and names the cat.
+
+Shelter cats only appear in the journal once you have met them.
+
+## Rooms (interiors), furniture and your flat
+
+A district with `"interior": true` is a room: no weather effects, no snow and a
+soft night. Its exit sits on a door mat (`O`) at the bottom edge. Outside, an
+exit placed on a house door (`D`) leads in: walking into the door enters the
+room (cats never use doors). Room tiles: `F` floor, `f` rug, `Q` shelter floor,
+`U`/`I` walls (the row above the floor gets a skirting board), `u` window.
+
+Furniture is listed per district (`"furniture": [{ "type": "sofa", "x": 4, "y": 5 }]`)
+and defined in `src/world/furniture.ts` (size, what E does, where a cat may
+perch). Textures are `furn-<type>` in `src/art/interior.ts`. Furniture blocks
+its tiles and may not cover spots, entries or exits.
+
+`"home": true` marks your flat (`wohnung.json`, the door top left on the
+Marktplatz):
+
+- **Bed**: E sleeps for 7 game hours (event `slept {hours}`).
+- **The adopted cat** roams between the `home` spots and naps on furniture with
+  a `perch` (bed, sofa, desk, bookshelf top, cat bed). E pets it first, then
+  plays with it: you toss a toy mouse and it pounces (event `cat-played {cat}`).
+- Desk/computer, bookshelf, plants, sofa and the cat bed have flavour lines
+  (`furniture.<use>.<n>`).
 
 ## Add a district (area)
 
@@ -242,7 +282,8 @@ Add an entry to `src/data/quests.json`:
 `bande-stole {cat, victim}`, `bande-distracted {cat}`,
 `braincell-hop {from, to}` (seen on screen), `braincell-observed {cat}`
 (the player looked at a frozen orange cat), `companion {cat}` (Bello started following),
-`item-bought {item, price, npc}`, `demo-seen {area}`, `demo-ended {area}`.
+`item-bought {item, price, npc}`, `demo-seen {area}`, `demo-ended {area}`,
+`cat-adopted {cat}`, `cat-played {cat}`, `slept {hours}`.
 
 Rewards: `{ "type": "item", "item": "tuna", "amount": 2 }`,
 `{ "type": "coins", "amount": 6 }` (Taler) and `{ "type": "flag", "flag": "…" }`.

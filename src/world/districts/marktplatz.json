@@ -49,11 +49,15 @@
   "exits": [
     { "x": 10, "y": 1 },
     { "x": 29, "y": 1, "to": { "district": "bota", "entry": "from-marktplatz" }, "note": "Up the north alley to the Botanischer Garten." },
-    { "x": 6, "y": 28, "to": { "district": "neckarfront", "entry": "from-marktplatz" } }
+    { "x": 6, "y": 28, "to": { "district": "neckarfront", "entry": "from-marktplatz" } },
+    { "x": 4, "y": 5, "to": { "district": "wohnung", "entry": "from-marktplatz" }, "note": "The door to your flat." },
+    { "x": 33, "y": 5, "to": { "district": "tierheim", "entry": "from-marktplatz" }, "note": "The Tierheim (open in December: the Cat Lendar)." }
   ],
   "entries": {
     "start": { "x": 20, "y": 9 },
     "from-neckarfront": { "x": 6, "y": 26 },
-    "from-bota": { "x": 29, "y": 4 }
+    "from-bota": { "x": 29, "y": 4 },
+    "from-wohnung": { "x": 4, "y": 6 },
+    "from-tierheim": { "x": 33, "y": 6 }
   }
 }

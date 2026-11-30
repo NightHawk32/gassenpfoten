@@ -15,8 +15,19 @@ import type { Player } from './Player';
  * toBowl / eating
  * petting  – the petting overlay is open
  * leaving / fleeing – walking (or running) to the nearest alley
+ * playing  – chasing the toy mouse (cat at home)
  */
-export type CatState = 'absent' | 'arriving' | 'idle' | 'waiting' | 'toBowl' | 'eating' | 'petting' | 'leaving' | 'fleeing';
+export type CatState =
+  | 'absent'
+  | 'arriving'
+  | 'idle'
+  | 'waiting'
+  | 'toBowl'
+  | 'eating'
+  | 'petting'
+  | 'leaving'
+  | 'fleeing'
+  | 'playing';
 
 export type CatEvent = 'fled' | 'ate' | 'gone' | null;
 
@@ -30,6 +41,10 @@ const FOLLOW_STOP = 20;
 const FOLLOW_SPEED = 46;
 const FOLLOW_CATCH_UP = 64;
 const FOLLOW_LOST = 14 * 16;
+/** Chasing the toy mouse. */
+const CHASE_SPEED = 72;
+const HOP_MS = 380;
+const HOP_HEIGHT = 10;
 
 /** Frames that are a resting pose rather than a short gesture. */
 const RESTING: number[] = [CAT_FRAME.loaf, CAT_FRAME.sleep];
@@ -61,6 +76,16 @@ export class Cat {
   /** Set while the cat is the player's companion: it follows them everywhere. */
   companionOf: Player | null = null;
   private followTimer = 0;
+  /**
+   * The cat at home: the scene decides where it goes (wandering, napping on
+   * furniture), so it doesn't stroll around its spot by itself.
+   */
+  homeBody = false;
+  /** Sitting on a piece of furniture: the tile it hops back down to. */
+  private perchFrom: Point | null = null;
+  /** Drawn at this depth instead of its y (on top of furniture). */
+  private depthOverride: number | null = null;
+  private napTimer = 0;
 
   constructor(
     scene: Phaser.Scene,
@@ -115,6 +140,125 @@ export class Cat {
     this.sprite.anims.resume();
     this.icon.setVisible(false);
     if (!this.path.length && this.state !== 'eating') this.sprite.setFrame(this.restFrame);
+  }
+
+  /** Up on a piece of furniture. */
+  get perched(): boolean {
+    return this.perchFrom !== null;
+  }
+
+  /** Fast asleep (a nap on the sofa, the bed …). */
+  get napping(): boolean {
+    return this.napTimer > 0;
+  }
+
+  /** Falls asleep for a while and stays down until the nap is over. */
+  nap(seconds: number): void {
+    this.napTimer = seconds;
+    this.emoteTimer = 0;
+    this.restFrame = CAT_FRAME.sleep;
+    if (!this.path.length) this.sprite.setFrame(CAT_FRAME.sleep);
+  }
+
+  wake(): void {
+    this.napTimer = 0;
+    if (this.restFrame === CAT_FRAME.sleep) this.restFrame = CAT_FRAME.sit;
+  }
+
+  /** Strolls to a tile (cat at home). */
+  wander(tile: Point): void {
+    this.wake();
+    this.restFrame = CAT_FRAME.sit;
+    this.state = 'arriving';
+    this.walkTo(tileCenter(tile), WALK_SPEED, () => {
+      this.home = { x: this.x, y: this.y };
+      this.state = 'idle';
+    });
+  }
+
+  /** Walks to `from`, hops up onto the furniture at `perch` (drawn at `depth`) and naps there. */
+  climb(from: Point, perch: Point, depth: number, napSeconds: number): void {
+    this.wake();
+    this.restFrame = CAT_FRAME.sit;
+    this.emoteTimer = 0;
+    this.state = 'arriving';
+    this.walkTo(tileCenter(from), WALK_SPEED * 1.3, () => {
+      this.state = 'arriving';
+      this.hop(perch, depth, () => {
+        this.perchFrom = from;
+        this.home = { ...perch };
+        this.state = 'idle';
+        this.nap(napSeconds);
+      });
+    });
+  }
+
+  /** Puts the cat straight onto the furniture (e.g. it was already asleep there when you woke up). */
+  perchAt(from: Point, perch: Point, depth: number, napSeconds: number): void {
+    this.path = [];
+    this.afterWalk = null;
+    this.sprite.anims.stop();
+    this.sprite.setPosition(perch.x, perch.y).setVisible(true);
+    this.perchFrom = from;
+    this.depthOverride = depth;
+    this.home = { ...perch };
+    this.state = 'idle';
+    this.nap(napSeconds);
+  }
+
+  /** Hops down from the furniture (if up there), then calls `then`. */
+  getDown(then?: () => void): void {
+    const from = this.perchFrom;
+    if (!from) {
+      then?.();
+      return;
+    }
+    this.wake();
+    this.state = 'arriving';
+    const to = tileCenter(from);
+    this.hop(to, this.depthOverride ?? to.y, () => {
+      this.perchFrom = null;
+      this.depthOverride = null;
+      this.home = to;
+      this.restFrame = CAT_FRAME.sit;
+      this.sprite.setFrame(CAT_FRAME.sit);
+      this.state = 'idle';
+      then?.();
+    });
+  }
+
+  /** Dashes after the toy mouse; `then` once it got there. */
+  chase(target: Point, then: () => void): void {
+    this.wake();
+    this.emoteTimer = 0;
+    this.state = 'playing';
+    this.walkTo(target, CHASE_SPEED, then);
+  }
+
+  /** A little jump in an arc (onto or off furniture). */
+  private hop(to: Point, depth: number, then: () => void): void {
+    const from = { x: this.x, y: this.y };
+    this.path = [];
+    this.afterWalk = null;
+    this.sprite.anims.stop();
+    this.sprite.setFrame(CAT_FRAME.walk2);
+    if (Math.abs(to.x - from.x) > 0.5) this.sprite.setFlipX(to.x > from.x);
+    this.depthOverride = Math.max(depth, from.y, to.y);
+    this.sprite.scene.tweens.addCounter({
+      from: 0,
+      to: 1,
+      duration: HOP_MS,
+      ease: 'Sine.easeInOut',
+      onUpdate: (tw) => {
+        const k = tw.getValue() ?? 0;
+        this.sprite.setPosition(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k - Math.sin(Math.PI * k) * HOP_HEIGHT);
+      },
+      onComplete: () => {
+        this.sprite.setPosition(to.x, to.y).setFrame(CAT_FRAME.sit);
+        this.depthOverride = depth;
+        then();
+      },
+    });
   }
 
   /** Can the player interact with the cat right now? */
@@ -204,7 +348,7 @@ export class Cat {
 
     // Noticing the player: movement close by makes the cat nervous (concept §4.1 shyness).
     // A companion trusts the player completely.
-    if (!this.companionOf && (this.state === 'idle' || this.state === 'waiting' || this.state === 'toBowl' || this.state === 'eating')) {
+    if (!this.companionOf && !this.def.resident && (this.state === 'idle' || this.state === 'waiting' || this.state === 'toBowl' || this.state === 'eating')) {
       const radius = (1.5 + this.def.shyness) * 16;
       const d = Phaser.Math.Distance.Between(player.x, player.y, this.x, this.y);
       if (player.moving && d < radius) {
@@ -258,6 +402,7 @@ export class Cat {
         event = 'ate';
       }
     } else if (this.state === 'idle' || this.state === 'waiting') {
+      if (this.napTimer > 0 && this.state === 'idle') this.napTimer = Math.max(0, this.napTimer - dt);
       this.idleBehaviour(dt);
       this.bodyLanguage();
     }
@@ -272,7 +417,7 @@ export class Cat {
       this.icon.setVisible(false);
     }
 
-    this.sprite.setDepth(this.sprite.y);
+    this.sprite.setDepth(this.depthOverride ?? this.sprite.y);
     this.icon.setPosition(Math.round(this.x), Math.round(this.y - 15 * this.size));
     return event;
   }
@@ -312,6 +457,10 @@ export class Cat {
       if (this.emoteTimer <= 0) this.sprite.setFrame(this.restFrame);
       return;
     }
+    if (this.napTimer > 0) {
+      if (Number(this.sprite.frame.name) !== CAT_FRAME.sleep && this.alert <= 0.2) this.sprite.setFrame(CAT_FRAME.sleep);
+      return;
+    }
     this.idleTimer -= dt;
     if (this.idleTimer > 0) return;
     this.idleTimer = Phaser.Math.FloatBetween(2, 5);
@@ -330,7 +479,7 @@ export class Cat {
     else if (roll < 0.6) this.emote(CAT_FRAME.groom, 1.6);
     else if (roll < 0.66) this.emote(CAT_FRAME.meow, 0.7);
     else if (roll < 0.78 && this.state === 'idle') this.rest(false);
-    else if (this.state === 'idle' && !this.companionOf) {
+    else if (this.state === 'idle' && !this.companionOf && !this.homeBody && !this.perched) {
       // Stretch the legs a little around the home spot.
       const home = toTile(this.home);
       const target = this.grid.nearestWalkable({
@@ -397,6 +546,9 @@ export class Cat {
   }
 
   private resetVisit(): void {
+    this.perchFrom = null;
+    this.depthOverride = null;
+    this.napTimer = 0;
     this.restFrame = CAT_FRAME.sit;
     this.emoteTimer = 0;
     this.fedThisVisit = false;

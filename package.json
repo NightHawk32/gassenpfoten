@@ -1,7 +1,7 @@
 {
   "name": "gassenpfoten",
   "private": true,
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Gassenpfoten – The Cats of Tübingen. A calm, cozy browser game.",
   "type": "module",
   "engines": {

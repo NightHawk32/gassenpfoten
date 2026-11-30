@@ -1,0 +1,42 @@
+{
+  "id": "wohnung",
+  "description": "The player's flat: one room above the Marktplatz (door top left on the square). Bed, sofa on a rug, desk with a computer, a bookshelf, plants and a cat bed. An adopted Tierheim cat lives here.",
+  "interior": true,
+  "home": true,
+  "map": [
+    "##############",
+    "#UUUuUUUUuUUU#",
+    "#UUUUUUUUUUUU#",
+    "#FFFFFFFFFFFF#",
+    "#FFFFFFFFFFFF#",
+    "#FFFFFFFFFFFF#",
+    "#FFFfffffFFFF#",
+    "#FFFfffffFFFF#",
+    "#FFFfffffFFFF#",
+    "#FFFFFOFFFFFF#",
+    "##############"
+  ],
+  "spots": {
+    "home": [
+      { "x": 3, "y": 6 }, { "x": 7, "y": 7 }, { "x": 10, "y": 5 },
+      { "x": 8, "y": 4 }, { "x": 2, "y": 7 }, { "x": 11, "y": 7 }
+    ]
+  },
+  "furniture": [
+    { "type": "bed", "x": 1, "y": 3 },
+    { "type": "floor-lamp", "x": 3, "y": 3 },
+    { "type": "bookshelf", "x": 5, "y": 3 },
+    { "type": "desk", "x": 9, "y": 3 },
+    { "type": "plant", "x": 12, "y": 3 },
+    { "type": "sofa", "x": 4, "y": 5 },
+    { "type": "cat-bed", "x": 1, "y": 8 },
+    { "type": "plant-small", "x": 12, "y": 8 }
+  ],
+  "exits": [
+    { "x": 6, "y": 9, "to": { "district": "marktplatz", "entry": "from-wohnung" } }
+  ],
+  "entries": {
+    "start": { "x": 6, "y": 8 },
+    "from-marktplatz": { "x": 6, "y": 8 }
+  }
+}

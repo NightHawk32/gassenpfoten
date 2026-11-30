@@ -627,5 +627,797 @@
     "noGo": [
       "tail"
     ]
+  },
+  {
+    "id": "flocke",
+    "name": "Flocke",
+    "coat": "white",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 1,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "chicken"
+    ],
+    "dislikes": [
+      "dry"
+    ],
+    "shyness": 2,
+    "favourite": [
+      "head",
+      "cheeks"
+    ],
+    "noGo": [
+      "belly"
+    ]
+  },
+  {
+    "id": "keks",
+    "name": "Keks",
+    "coat": "brown-tabby",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 2,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "dry"
+    ],
+    "dislikes": [
+      "tuna"
+    ],
+    "shyness": 1,
+    "favourite": [
+      "chin"
+    ],
+    "noGo": [
+      "tail"
+    ]
+  },
+  {
+    "id": "mandel",
+    "name": "Mandel",
+    "coat": "fawn-socks",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 3,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "wet"
+    ],
+    "dislikes": [],
+    "shyness": 2,
+    "favourite": [
+      "cheeks"
+    ],
+    "noGo": [
+      "belly"
+    ]
+  },
+  {
+    "id": "praline",
+    "name": "Praline",
+    "coat": "chocolate",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 4,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "tuna"
+    ],
+    "dislikes": [
+      "dry"
+    ],
+    "shyness": 1,
+    "favourite": [
+      "head"
+    ],
+    "noGo": [
+      "tail"
+    ]
+  },
+  {
+    "id": "schneeball",
+    "name": "Schneeball",
+    "coat": "silver",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 5,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "chicken",
+      "wet"
+    ],
+    "dislikes": [],
+    "shyness": 2,
+    "favourite": [
+      "back"
+    ],
+    "noGo": [
+      "belly"
+    ]
+  },
+  {
+    "id": "nikolaus",
+    "name": "Nikolaus",
+    "coat": "tuxedo",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 6,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "goose"
+    ],
+    "dislikes": [
+      "dry"
+    ],
+    "shyness": 1,
+    "favourite": [
+      "chin"
+    ],
+    "noGo": [
+      "belly"
+    ]
+  },
+  {
+    "id": "lametta",
+    "name": "Lametta",
+    "coat": "grey-tuxedo",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 7,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "wet"
+    ],
+    "dislikes": [
+      "chicken"
+    ],
+    "shyness": 2,
+    "favourite": [
+      "head",
+      "chin"
+    ],
+    "noGo": [
+      "tail"
+    ]
+  },
+  {
+    "id": "zapfen",
+    "name": "Zapfen",
+    "coat": "maine-coon",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 8,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "chicken"
+    ],
+    "dislikes": [],
+    "shyness": 1,
+    "favourite": [
+      "back",
+      "head"
+    ],
+    "noGo": [
+      "belly"
+    ]
+  },
+  {
+    "id": "gloeckchen",
+    "name": "Glöckchen",
+    "coat": "calico",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 9,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "tuna"
+    ],
+    "dislikes": [
+      "wet"
+    ],
+    "shyness": 2,
+    "favourite": [
+      "cheeks"
+    ],
+    "noGo": [
+      "back"
+    ]
+  },
+  {
+    "id": "marzipan",
+    "name": "Marzipan",
+    "coat": "cream-longhair",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 10,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "goose",
+      "chicken"
+    ],
+    "dislikes": [
+      "dry"
+    ],
+    "shyness": 2,
+    "favourite": [
+      "head"
+    ],
+    "noGo": [
+      "tail",
+      "belly"
+    ]
+  },
+  {
+    "id": "kandis",
+    "name": "Kandis",
+    "coat": "sand-tabby",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 11,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "dry"
+    ],
+    "dislikes": [
+      "catnip"
+    ],
+    "shyness": 1,
+    "favourite": [
+      "chin"
+    ],
+    "noGo": [
+      "belly"
+    ]
+  },
+  {
+    "id": "punsch",
+    "name": "Punsch",
+    "coat": "tortie",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 12,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "wet"
+    ],
+    "dislikes": [
+      "tuna"
+    ],
+    "shyness": 2,
+    "favourite": [
+      "head"
+    ],
+    "noGo": [
+      "back"
+    ]
+  },
+  {
+    "id": "lucia",
+    "name": "Lucia",
+    "coat": "lilac",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 13,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "chicken"
+    ],
+    "dislikes": [
+      "dry"
+    ],
+    "shyness": 2,
+    "favourite": [
+      "cheeks",
+      "chin"
+    ],
+    "noGo": [
+      "tail"
+    ]
+  },
+  {
+    "id": "spekulatius",
+    "name": "Spekulatius",
+    "coat": "grey-tabby",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 14,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "dry",
+      "chicken"
+    ],
+    "dislikes": [],
+    "shyness": 1,
+    "favourite": [
+      "back"
+    ],
+    "noGo": [
+      "belly"
+    ]
+  },
+  {
+    "id": "vanille",
+    "name": "Vanille",
+    "coat": "cream-tabby",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 15,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "wet"
+    ],
+    "dislikes": [
+      "goose"
+    ],
+    "shyness": 1,
+    "favourite": [
+      "head"
+    ],
+    "noGo": [
+      "belly"
+    ]
+  },
+  {
+    "id": "mistel",
+    "name": "Mistel",
+    "coat": "cow",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 16,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "tuna"
+    ],
+    "dislikes": [
+      "chicken"
+    ],
+    "shyness": 2,
+    "favourite": [
+      "chin"
+    ],
+    "noGo": [
+      "tail"
+    ]
+  },
+  {
+    "id": "rudi",
+    "name": "Rudi",
+    "coat": "taupe-spotted",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 17,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "catnip"
+    ],
+    "dislikes": [
+      "dry"
+    ],
+    "shyness": 1,
+    "favourite": [
+      "cheeks"
+    ],
+    "noGo": [
+      "belly"
+    ]
+  },
+  {
+    "id": "kakao",
+    "name": "Kakao",
+    "coat": "black-longhair",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 18,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "wet",
+      "goose"
+    ],
+    "dislikes": [],
+    "shyness": 2,
+    "favourite": [
+      "back",
+      "head"
+    ],
+    "noGo": [
+      "belly"
+    ]
+  },
+  {
+    "id": "engel",
+    "name": "Engel",
+    "coat": "blue-longhair",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 19,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "chicken"
+    ],
+    "dislikes": [
+      "tuna"
+    ],
+    "shyness": 2,
+    "favourite": [
+      "head"
+    ],
+    "noGo": [
+      "tail"
+    ]
+  },
+  {
+    "id": "wichtel",
+    "name": "Wichtel",
+    "coat": "grey-socks",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 20,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "dry"
+    ],
+    "dislikes": [
+      "wet"
+    ],
+    "shyness": 1,
+    "favourite": [
+      "chin"
+    ],
+    "noGo": [
+      "belly"
+    ]
+  },
+  {
+    "id": "stollen",
+    "name": "Stollen",
+    "coat": "white-spotted",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 21,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "goose"
+    ],
+    "dislikes": [
+      "catnip"
+    ],
+    "shyness": 1,
+    "favourite": [
+      "back"
+    ],
+    "noGo": [
+      "tail"
+    ]
+  },
+  {
+    "id": "bratapfel",
+    "name": "Bratapfel",
+    "coat": "blue-tabby",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 22,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "tuna",
+      "wet"
+    ],
+    "dislikes": [],
+    "shyness": 2,
+    "favourite": [
+      "cheeks"
+    ],
+    "noGo": [
+      "belly"
+    ]
+  },
+  {
+    "id": "russi",
+    "name": "Rußi",
+    "coat": "black",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 23,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "chicken"
+    ],
+    "dislikes": [
+      "dry"
+    ],
+    "shyness": 2,
+    "favourite": [
+      "head",
+      "chin"
+    ],
+    "noGo": [
+      "tail"
+    ]
+  },
+  {
+    "id": "christkind",
+    "name": "Christkind",
+    "coat": "snow-longhair",
+    "district": "tierheim",
+    "event": "cat-lendar",
+    "door": 24,
+    "resident": true,
+    "phases": [
+      "dawn",
+      "morning",
+      "midday",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "spots": [
+      "shelter"
+    ],
+    "likes": [
+      "goose",
+      "chicken"
+    ],
+    "dislikes": [],
+    "shyness": 1,
+    "favourite": [
+      "cheeks",
+      "head"
+    ],
+    "noGo": [
+      "belly"
+    ]
   }
 ]

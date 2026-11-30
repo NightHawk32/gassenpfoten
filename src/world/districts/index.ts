@@ -3,6 +3,8 @@ import { buildDistrict, type District, type DistrictDef } from '../district';
 import bota from './bota.json';
 import marktplatz from './marktplatz.json';
 import neckarfront from './neckarfront.json';
+import tierheim from './tierheim.json';
+import wohnung from './wohnung.json';
 
 /**
  * District registry. Each area is a JSON file next to this one (map rows,
@@ -10,7 +12,7 @@ import neckarfront from './neckarfront.json';
  * <id>.json and add it here (see docs/EXTENDING.md). The type annotation makes
  * `tsc` check every file against DistrictDef.
  */
-const DEFS: DistrictDef[] = [marktplatz, neckarfront, bota];
+const DEFS: DistrictDef[] = [marktplatz, neckarfront, bota, wohnung, tierheim];
 
 // Exits must lead to a district and entry that exist (caught at startup, not on the first walk-through).
 for (const def of DEFS) {
@@ -34,6 +36,9 @@ export function districtDef(id: string): DistrictDef {
   if (!def) throw new Error(`Unknown district "${id}"`);
   return def;
 }
+
+/** The player's flat (the district with `home: true`). */
+export const HOME_DISTRICT = DEFS.find((d) => d.home)?.id ?? null;
 
 /** Districts that become reachable when `flag` is set. */
 export function districtsUnlockedBy(flag: string): DistrictDef[] {

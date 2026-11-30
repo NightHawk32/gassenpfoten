@@ -54,6 +54,8 @@ interface SaveData {
   /** Taler: earned from quests and Boris Palmer, spent in shops. */
   coins: number;
   demo: DemoData;
+  /** The Tierheim cat that lives in the player's flat (only one, ever), or null. */
+  homeCat: string | null;
 }
 
 /** Taler in a new game (and in saves from before there were any). */
@@ -82,6 +84,7 @@ function freshSave(): SaveData {
     companion: null,
     coins: START_COINS,
     demo: freshDemo(START_MINUTES),
+    homeCat: null,
   };
 }
 
@@ -169,6 +172,19 @@ export class GameState {
 
   setCompanion(id: string | null): void {
     this.data.companion = id;
+  }
+
+  /** The adopted cat living in the flat, or null. */
+  get homeCat(): string | null {
+    return this.data.homeCat ?? null;
+  }
+
+  /** Takes a Tierheim cat home. Only one cat can ever be adopted; returns false if one already was. */
+  adopt(id: string): boolean {
+    if (this.data.homeCat) return false;
+    this.data.homeCat = id;
+    emitGame({ type: 'cat-adopted', cat: id });
+    return true;
   }
 
   learnSpot(id: string, zone: PetZone): boolean {

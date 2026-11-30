@@ -12,5 +12,12 @@
       { "type": "stall", "variant": "crafts", "x": 23, "y": 18 },
       { "type": "tree", "x": 20, "y": 17 }
     ]
+  },
+  {
+    "id": "cat-lendar",
+    "months": [12],
+    "district": "tierheim",
+    "flag": "cat-lendar",
+    "props": []
   }
 ]

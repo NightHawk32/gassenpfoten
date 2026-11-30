@@ -50,8 +50,85 @@ export const TILE = {
   GRAVEL: 40,
   HEDGE: 41,
   BED: 42,
+  FLOOR: 43,
+  RUG: 44,
+  SHELTER_FLOOR: 45,
+  WALLPAPER: 46,
+  WALLPAPER_BASE: 47,
+  SHELTER_WALL: 48,
+  SHELTER_WALL_BASE: 49,
+  ROOM_WINDOW: 50,
+  DOORMAT: 51,
 } as const;
-const TILE_COUNT = 43;
+const TILE_COUNT = 52;
+
+// ---------------------------------------------------------------- rooms
+
+/** Wooden floorboards running left to right, with staggered joints. */
+function floorboards(ctx: Ctx): void {
+  rect(ctx, '#a0724a', 0, 0, S, S);
+  const shades = ['#ab7c52', '#9a6c44', '#b3855a', '#a37650'];
+  for (let row = 0; row < 4; row++) {
+    rect(ctx, shades[row], 0, row * 4, S, 3);
+    rect(ctx, '#7a5234', 0, row * 4 + 3, S, 1);
+    rect(ctx, '#7a5234', (row * 5 + 3) % S, row * 4, 1, 3);
+    rect(ctx, '#c0946a', (row * 7 + 9) % S, row * 4 + 1, 2, 1);
+  }
+}
+
+/** A cosy red rug with a cream border pattern (tiles seamlessly). */
+function rug(ctx: Ctx): void {
+  rect(ctx, '#9a3a3a', 0, 0, S, S);
+  rect(ctx, '#b24a44', 1, 1, S - 2, S - 2);
+  for (let i = 0; i < S; i += 4) {
+    rect(ctx, '#e8d2a8', i + 1, 7, 2, 2);
+    rect(ctx, '#7a2a2e', i + 3, 3, 1, 1);
+    rect(ctx, '#7a2a2e', i + 1, 12, 1, 1);
+  }
+}
+
+/** Shelter floor: easy-to-clean light tiles. */
+function shelterFloor(ctx: Ctx): void {
+  rect(ctx, '#c8d0c4', 0, 0, S, S);
+  rect(ctx, '#d6ddd2', 0, 0, 7, 7);
+  rect(ctx, '#d6ddd2', 8, 8, 7, 7);
+  rect(ctx, '#aab4a8', 7, 0, 1, S);
+  rect(ctx, '#aab4a8', 0, 7, S, 1);
+  rect(ctx, '#aab4a8', 15, 0, 1, S);
+  rect(ctx, '#aab4a8', 0, 15, S, 1);
+}
+
+/** Striped wallpaper; `base` adds the skirting board along the floor. */
+function wallpaper(ctx: Ctx, bg: string, stripe: string, base: boolean): void {
+  rect(ctx, bg, 0, 0, S, S);
+  for (let x = 1; x < S; x += 4) rect(ctx, stripe, x, 0, 1, S);
+  for (let x = 3; x < S; x += 8) for (let y = 2; y < S; y += 6) rect(ctx, stripe, x, y, 1, 1);
+  if (base) {
+    rect(ctx, '#f0e6d4', 0, S - 4, S, 3);
+    rect(ctx, '#8a6a4a', 0, S - 1, S, 1);
+    rect(ctx, '#c8b8a0', 0, S - 4, S, 1);
+  }
+}
+
+/** A window in the room wall, looking out onto a pale winter sky. */
+function roomWindow(ctx: Ctx): void {
+  wallpaper(ctx, '#e8dcc0', '#dccfae', false);
+  rect(ctx, '#f4f0e6', 2, 1, 12, 13);
+  rect(ctx, '#9cc4e4', 3, 2, 10, 10);
+  rect(ctx, '#c4def0', 3, 2, 10, 3);
+  rect(ctx, '#f4f0e6', 7, 2, 2, 10);
+  rect(ctx, '#f4f0e6', 3, 6, 10, 1);
+  rect(ctx, '#d8cbb0', 1, 12, 14, 2);
+  rect(ctx, '#a89878', 1, 14, 14, 1);
+}
+
+/** Door mat on floorboards, where you leave the room. */
+function doormat(ctx: Ctx): void {
+  floorboards(ctx);
+  rect(ctx, '#5a4632', 2, 3, 12, 10);
+  rect(ctx, '#7a6044', 3, 4, 10, 8);
+  for (let y = 5; y < 12; y += 2) rect(ctx, '#6a5238', 3, y, 10, 1);
+}
 
 /** Pastel house fronts along the Neckar (A, B, C). */
 const PLASTER = ['#e8c87a', '#d9a0a0', '#a8c4b8'];
@@ -376,6 +453,15 @@ export function registerTiles(scene: Phaser.Scene): void {
     [TILE.GRAVEL]: gravel,
     [TILE.HEDGE]: hedge,
     [TILE.BED]: bed,
+    [TILE.FLOOR]: floorboards,
+    [TILE.RUG]: rug,
+    [TILE.SHELTER_FLOOR]: shelterFloor,
+    [TILE.WALLPAPER]: (c) => wallpaper(c, '#e8dcc0', '#dccfae', false),
+    [TILE.WALLPAPER_BASE]: (c) => wallpaper(c, '#e8dcc0', '#dccfae', true),
+    [TILE.SHELTER_WALL]: (c) => wallpaper(c, '#cfe2d8', '#bcd4c8', false),
+    [TILE.SHELTER_WALL_BASE]: (c) => wallpaper(c, '#cfe2d8', '#bcd4c8', true),
+    [TILE.ROOM_WINDOW]: roomWindow,
+    [TILE.DOORMAT]: doormat,
   };
   for (let id = 0; id < TILE_COUNT; id++) {
     ctx.save();
