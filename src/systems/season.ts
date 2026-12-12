@@ -73,8 +73,9 @@ export const ADVENT_DOORS = 24;
 
 /**
  * Today's door of the Cat Lendar: 1–24 in December up to Christmas Eve,
- * 24 for the rest of December, null outside December. From the 24th on every
- * door is open: all 24 cats are there and one of them may come home with you.
+ * 24 for the rest of December, null outside December. Opened doors stay open:
+ * every day one more cat moves in, and from the 24th on all 24 are there and
+ * one of them may come home with you.
  */
 export function adventDoor(): number | null {
   if (currentMonth() !== 12) return null;
@@ -86,10 +87,10 @@ export function adoptionOpen(): boolean {
   return currentMonth() === 12 && currentDayOfMonth() >= ADVENT_DOORS;
 }
 
-/** Is the shelter cat behind this door there today? */
+/** Is the shelter cat behind this door there today? (Its door is today's or an earlier one.) */
 export function doorOpenToday(door: number): boolean {
   const today = adventDoor();
-  return today !== null && (door === today || adoptionOpen());
+  return today !== null && door <= today;
 }
 
 /** Snow lies in December, and rain falls as snow. */
