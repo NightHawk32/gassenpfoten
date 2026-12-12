@@ -189,8 +189,8 @@ right on the Marktplatz) is a room that only opens while the `cat-lendar`
 event is on (`"requiresEvent": "cat-lendar"`). It is an Advent calendar of cats:
 
 - Cats with `"door": 1 … 24` live there (`"resident": true`, so they never run
-  off). On day *n* of December only the cat behind door *n* is there; from the
-  24th on all 24 are. Each sits at point `door - 1` of the `shelter` spot.
+  off). On day *n* of December the cats behind doors 1 … *n* are all there
+  (one more moves in each day); from the 24th on all 24 are. Each sits at point `door - 1` of the `shelter` spot.
 - From the 24th, a shelter cat you have fed and petted (level "friend") offers
   "Take … home". Only one cat can ever be adopted (`homeCat` in the save,
   event `cat-adopted {cat}`). It leaves the shelter and lives in your flat.
